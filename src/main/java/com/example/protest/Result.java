@@ -1,6 +1,7 @@
 package com.example.protest;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.Data;
 import com.example.protest.entity.User;
 //Result<T>是泛型类噢
@@ -12,18 +13,23 @@ public class Result<T> {
     // 返回消息
     private String message;
     // 返回数据（这里根据需求存储User对象）
-    private User data;
+    private T data;
 
     // 私有构造方法，防止直接实例化
     private Result() {}
 
     // 成功时的返回方法
-    public static <T>Result<T> success(User user, String message) {
+    public static <T>Result<T> success(T user, String message) {
         Result result = new Result();
         result.setCode(200); // 200表示成功
         result.setMessage(message);
         result.setData(user); // 成功时返回用户数据
         return result;
+    }
+    public static <T> Result<T> success(T list) {
+
+
+        return success(list, "操作成功");
     }
 
     // 失败时的返回方法

@@ -16,10 +16,8 @@ public class ProTestController {
 
     @Autowired
     private UserService userService;  // 修正命名规范
-
-    // 如果不需要使用UserMapper，可以删除下面这行
-    // @Autowired
-    // private UserMapper userMapper;
+    @Autowired
+    private UserMapper userMapper;
 
     @PostMapping("/login")
     public Result login(@RequestBody User user, HttpSession session) {
@@ -31,4 +29,13 @@ public class ProTestController {
             return Result.error("登录失败");
         }
     }
+    @GetMapping("/list")
+    //指定请求参数 pageNum 的默认值为 1,pageSize同理
+    public Result<IPage<User>>getUserList(@RequestParam(defaultValue = "1") pageNum,
+                                          @RequestParam(defaultValue = "0") Integer pageSize) {
+        Page<User> page = new Page<>(pageNum,pageSize);
+        IPage<User>userPage=userMapper.selectPage(page,null);
+        return Result.success(userPage);
+    }
+
 }
