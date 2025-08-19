@@ -1,0 +1,17 @@
+server:
+  port: 8090
+
+# Spring 相关配置
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/pro-test?useUnicode=true&characterEncoding=utf-8&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai&useSSL=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# MyBatis-Plus 配置（顶级节点，与spring同级）
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml  # Mapper XML文件路径（若有）
+  type-aliases-package: com.example.protest.entity  # 实体类包路径
+  configuration:
+    map-underscore-to-camel-case: true  # 开启下划线转驼峰命名（建议添加）
