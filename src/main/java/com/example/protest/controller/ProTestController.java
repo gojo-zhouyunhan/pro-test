@@ -30,9 +30,9 @@ public class ProTestController {
         }
     }
     @GetMapping("/list")
-    //指定请求参数 pageNum 的默认值为 1,pageSize同理
-    public Result<IPage<User>>getUserList(@RequestParam(defaultValue = "1") pageNum,
-                                          @RequestParam(defaultValue = "0") Integer pageSize) {
+    //指定请求参数 pageNum 的默认值为 1,pageSize同理.result.data是 Page<User> 的实例
+    public Result<IPage<User>>getUserList(@RequestParam(defaultValue = "1")Integer pageNum,
+                                          @RequestParam(defaultValue = "10") Integer pageSize) {
         Page<User> page = new Page<>(pageNum,pageSize);
         IPage<User>userPage=userMapper.selectPage(page,null);
         return Result.success(userPage);

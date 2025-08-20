@@ -12,7 +12,7 @@ public class Result<T> {
     private Integer code;
     // 返回消息
     private String message;
-    // 返回数据（这里根据需求存储User对象）
+    // 返回数据
     private T data;
 
     // 私有构造方法，防止直接实例化
