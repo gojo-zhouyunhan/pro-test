@@ -1,4 +1,4 @@
-package com.example.protest;
+package com.example.protest.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
