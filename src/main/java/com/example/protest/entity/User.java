@@ -6,9 +6,10 @@ import lombok.Data;
 public class User {
     private Integer id;
    private String username;
+   private String password;
     private Integer status;
-    private String createdAt;
-    private String password;
-    private String updatedAt;
+    private String created_at;
+
+    private String updated_at;
 
 }
