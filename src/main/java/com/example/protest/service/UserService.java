@@ -1,6 +1,7 @@
 package com.example.protest.service;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.protest.entity.User;
 
@@ -12,4 +13,10 @@ import com.example.protest.entity.User;
 public interface UserService extends IService<User> {
 
 public User login(String username, String password);
+
+
+
+    IPage<User> getUserList(Integer pageNum, Integer pageSize);
+
+    boolean updateUser(User user);
 }

@@ -1,6 +1,8 @@
 package com.example.protest.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.protest.entity.User;
 import com.example.protest.service.UserService;
@@ -22,4 +24,22 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return usermapper.selectOne(queryWrapper);
     }
 
+    @Override
+    public boolean updateUser(User user) {
+        // 1. 校验ID是否存在（避免更新不存在的用户）
+        if (user.getId() == null) {
+            throw new IllegalArgumentException("用户ID不能为空");
+        }
+        // 2. 调用MyBatis-Plus的updateById方法（自动更新非空字段）
+        // 注意：如果数据库中该ID不存在，会返回false
+        return usermapper.updateById(user) > 0;
+
+    }
+
+    @Override
+    public Page<User> getUserList(Integer pageNum, Integer pageSize)
+    {
+        Page<User> page = new Page<>(pageNum, pageSize);
+        return usermapper.selectPage(page, null);
+    }
 }

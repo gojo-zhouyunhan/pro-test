@@ -16,8 +16,7 @@ public class ProTestController {
 
     @Autowired
     private UserService userService;  // 修正命名规范
-    @Autowired
-    private UserMapper userMapper;
+
 
     @PostMapping("/login")
     public Result login(@RequestBody User user, HttpSession session) {
@@ -33,9 +32,15 @@ public class ProTestController {
     //指定请求参数 pageNum 的默认值为 1,pageSize同理.result.data是 Page<User> 的实例
     public Result<IPage<User>>getUserList(@RequestParam(defaultValue = "1")Integer pageNum,
                                           @RequestParam(defaultValue = "10") Integer pageSize) {
-        Page<User> page = new Page<>(pageNum,pageSize);
-        IPage<User>userPage=userMapper.selectPage(page,null);
+        IPage<User> userPage = userService.getUserList(pageNum, pageSize);
         return Result.success(userPage);
     }
+
+    @PostMapping("/editor")
+    public Result editor(@RequestBody User user) {
+        boolean success = userService.updateUser(user);
+        return Result.success("编辑数据返回成功");
+    }
+
 
 }
