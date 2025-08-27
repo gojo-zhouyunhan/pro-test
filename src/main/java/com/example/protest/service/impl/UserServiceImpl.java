@@ -15,6 +15,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired  // 添加注入注解
     private UserMapper usermapper;
+    @Autowired
+    private UserMapper userMapper;
 
     @Override
     public User login(String username, String password) {
@@ -22,6 +24,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         queryWrapper.eq("username", username)
                 .eq("password", password);  // 补充密码校验条件
         return usermapper.selectOne(queryWrapper);
+    }
+
+
+
+    @Override
+    public Page<User> getUserList(Integer pageNum, Integer pageSize)
+    {
+        Page<User> page = new Page<>(pageNum, pageSize);
+        return usermapper.selectPage(page, null);
     }
 
     @Override
@@ -36,10 +47,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     }
 
-    @Override
-    public Page<User> getUserList(Integer pageNum, Integer pageSize)
-    {
-        Page<User> page = new Page<>(pageNum, pageSize);
-        return usermapper.selectPage(page, null);
+    public boolean insert(User user){
+       int num= usermapper.insert(user);
+        if (num==0) {
+            throw new IllegalArgumentException("后端插入有问题");
+        }
+        return usermapper.updateById(user) > 0;
     }
 }

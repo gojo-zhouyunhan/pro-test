@@ -19,4 +19,6 @@ public User login(String username, String password);
     IPage<User> getUserList(Integer pageNum, Integer pageSize);
 
     boolean updateUser(User user);
+
+    boolean insert(User user);
 }
