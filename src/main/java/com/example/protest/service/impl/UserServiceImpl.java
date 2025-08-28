@@ -10,13 +10,15 @@ import com.example.protest.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;  // 导入注解
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
     @Autowired  // 添加注入注解
     private UserMapper usermapper;
-    @Autowired
-    private UserMapper userMapper;
+
 
     @Override
     public User login(String username, String password) {
@@ -37,6 +39,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public boolean updateUser(User user) {
+        LocalDateTime now = LocalDateTime.now();
+        user.setUpdatedAt(now);
         // 1. 校验ID是否存在（避免更新不存在的用户）
         if (user.getId() == null) {
             throw new IllegalArgumentException("用户ID不能为空");
@@ -47,11 +51,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     }
 
+    //插入，同时给新纪录附上创建时间
     public boolean insert(User user){
+        LocalDateTime date=LocalDateTime.now();
+        user.setCreatedAt(date);
+        user.setUpdatedAt(date);
        int num= usermapper.insert(user);
         if (num==0) {
             throw new IllegalArgumentException("后端插入有问题");
         }
-        return usermapper.updateById(user) > 0;
+        return num> 0;
     }
 }
