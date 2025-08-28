@@ -1,7 +1,6 @@
 package com.example.protest.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.protest.entity.User;
@@ -10,7 +9,6 @@ import com.example.protest.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;  // 导入注解
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Service
@@ -56,10 +54,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         LocalDateTime date=LocalDateTime.now();
         user.setCreatedAt(date);
         user.setUpdatedAt(date);
+        user.setId(null);
        int num= usermapper.insert(user);
         if (num==0) {
             throw new IllegalArgumentException("后端插入有问题");
         }
         return num> 0;
+    }
+   //删除
+    public boolean delete(Long id){
+
+        int num= usermapper.deleteById(id);
+        if (num==0) {
+            throw new IllegalArgumentException("后端删除有问题");
+        }
+        return num > 0;
     }
 }

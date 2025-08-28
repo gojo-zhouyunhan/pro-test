@@ -21,4 +21,6 @@ public User login(String username, String password);
     boolean updateUser(User user);
 
     boolean insert(User user);
+
+    boolean delete(Long id);
 }
