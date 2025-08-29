@@ -41,7 +41,7 @@ public class ProTestController {
         boolean success = userService.updateUser(user);
         return Result.success("编辑数据返回成功");
     }
-    @PostMapping("/register")
+    @PatchMapping("/register")
     public Result insert(@RequestBody User user) {
         boolean success = userService.insert(user);
         if(success) {
@@ -50,9 +50,9 @@ public class ProTestController {
         else return Result.error("插入失败了");
 
     }
-  @PostMapping("/delete")
-    public Result delete(Long id) {
-        boolean success=userService.delete(id);
+  @DeleteMapping("/delete")
+    public Result delete(@RequestBody User user) {
+        boolean success=userService.delete(user.getId());
         if(success) {
             return  Result.success("删除成功");
         }
