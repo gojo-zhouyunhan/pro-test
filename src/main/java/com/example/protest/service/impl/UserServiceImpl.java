@@ -8,6 +8,7 @@ import com.example.protest.service.UserService;
 import com.example.protest.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;  // 导入注解
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 
@@ -29,10 +30,28 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
 
     @Override
-    public Page<User> getUserList(Integer pageNum, Integer pageSize)
+    public Page<User> getUserList(Integer pageNum, Integer pageSize,String type, String content)//根据type的参数类型，搜对应关键词的实体
     {
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        if(StringUtils.hasText(type)&&StringUtils.hasText(content)){
+            switch (type){
+                case "username":
+                    queryWrapper.like("username", content);//likeRight匹配 username 字段以 content 开头的记录 .like（全模糊匹配，即字段中任意位置包含内容就匹配）
+                    break;
+                case "status":
+                    queryWrapper.eq("status", content);
+                    break;
+                    default:
+                        break;
+
+
+            }
+
+        }
+
+
         Page<User> page = new Page<>(pageNum, pageSize);
-        return usermapper.selectPage(page, null);
+        return usermapper.selectPage(page, queryWrapper);
     }
 
     @Override

@@ -31,8 +31,11 @@ public class ProTestController {
     @GetMapping("/list")
     //指定请求参数 pageNum 的默认值为 1,pageSize同理.result.data是 Page<User> 的实例
     public Result<IPage<User>>getUserList(@RequestParam(defaultValue = "1")Integer pageNum,
-                                          @RequestParam(defaultValue = "10") Integer pageSize) {
-        IPage<User> userPage = userService.getUserList(pageNum, pageSize);
+                                          @RequestParam(defaultValue = "10") Integer pageSize,
+                                          @RequestParam(required = false) String type,
+                                          @RequestParam(required = false) String content) {
+        IPage<User> userPage = userService.getUserList(pageNum, pageSize,type,content);//若不用搜索，则会出现全部实体
+
         return Result.success(userPage);
     }
 
