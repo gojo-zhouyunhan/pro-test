@@ -44,7 +44,8 @@ public class ProTestController {
         boolean success = userService.updateUser(user);
         return Result.success("编辑数据返回成功");
     }
-    @PatchMapping("/register")
+
+    @PostMapping("/register")
     public Result insert(@RequestBody User user) {
         boolean success = userService.insert(user);
         if(success) {

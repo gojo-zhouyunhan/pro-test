@@ -27,6 +27,7 @@ public class User {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updatedAt;
 
+    private String userType;
     // 无参构造方法
     public User() {
     }
