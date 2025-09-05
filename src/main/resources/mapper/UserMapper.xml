@@ -18,4 +18,13 @@
     </sql>
 
     <select id="getPasswordByUsername" resultType="com.example.protest.entity.User"></select>
+    <select id="countByUserType" resultType="com.example.protest.DTO.UserTypeCountDTO">
+        SELECT
+            user_type AS userType,  -- 别名对应DTO的userType字段
+            COUNT(*) AS count       -- 别名对应DTO的count字段
+        FROM
+            user
+        GROUP BY
+            user_type;  -- 按用户类型分组
+    </select>
 </mapper>

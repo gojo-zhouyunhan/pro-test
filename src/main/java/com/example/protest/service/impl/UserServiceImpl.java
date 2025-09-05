@@ -3,6 +3,7 @@ package com.example.protest.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
 import com.example.protest.service.UserService;
 import com.example.protest.mapper.UserMapper;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
@@ -88,5 +90,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new IllegalArgumentException("后端删除有问题");
         }
         return num > 0;
+    }
+
+    public List<UserTypeCountDTO> countByUserType(){
+     return usermapper.countByUserType();
     }
 }

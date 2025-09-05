@@ -1,9 +1,12 @@
 package com.example.protest.mapper;
 
+import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
 import com.example.protest.entity.User;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
 * @author 17984
@@ -15,6 +18,7 @@ import org.apache.ibatis.annotations.Mapper;
 public interface UserMapper extends BaseMapper<User> {
 
    User getPasswordByUsername(String username);
+   List<UserTypeCountDTO> countByUserType();
 }
 
 

@@ -3,7 +3,10 @@ package com.example.protest.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
+
+import java.util.List;
 
 /**
 * @author 17984
@@ -23,4 +26,5 @@ public User login(String username, String password);
     boolean insert(User user);
 
     boolean delete(Long id);
+    List<UserTypeCountDTO> countByUserType();
 }

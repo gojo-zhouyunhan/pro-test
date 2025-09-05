@@ -1,5 +1,8 @@
 package com.example.protest;
 
+/**
+ * 它与 DTO 的关系是：Result 是 “容器”，DTO 是容器里的 “具体货物”
+ */
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.Data;

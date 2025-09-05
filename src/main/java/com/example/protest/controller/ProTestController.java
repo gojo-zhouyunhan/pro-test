@@ -10,7 +10,13 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
+/**
+ * 用于CRUD
+ * RestController将方法的返回值直接作为 HTTP 响应体
+ * 返回对象 / 集合：默认由 Jackson 等转换器序列化为 JSON（需引入 Jackson 依赖，Spring Boot 已默认集成）。
+ * 返回字符串：直接以 纯文本（text/plain） 形式返回（如 return "hello" 会响应字符串 "hello"）。
+ */
+@RestController//直接返回数据（如 JSON/XML）另一个返回文件
 @RequestMapping("/api/pro-test")
 public class ProTestController {
 
