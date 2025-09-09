@@ -3,6 +3,7 @@ package com.example.protest.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.example.protest.DTO.CreateTimeUserCountDTO;
 import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
 import com.example.protest.service.UserService;
@@ -94,5 +95,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     public List<UserTypeCountDTO> countByUserType(){
      return usermapper.countByUserType();
+    }
+   public List<CreateTimeUserCountDTO> countByCreatedAt(){
+        return usermapper.countByCreatedAt();
     }
 }

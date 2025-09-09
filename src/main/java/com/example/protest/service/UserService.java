@@ -3,6 +3,7 @@ package com.example.protest.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.example.protest.DTO.CreateTimeUserCountDTO;
 import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
 
@@ -27,4 +28,6 @@ public User login(String username, String password);
 
     boolean delete(Long id);
     List<UserTypeCountDTO> countByUserType();
+
+    List<CreateTimeUserCountDTO> countByCreatedAt();
 }

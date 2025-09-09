@@ -1,5 +1,6 @@
 package com.example.protest.mapper;
 
+import com.example.protest.DTO.CreateTimeUserCountDTO;
 import com.example.protest.DTO.UserTypeCountDTO;
 import com.example.protest.entity.User;
 import com.example.protest.entity.User;
@@ -19,6 +20,8 @@ public interface UserMapper extends BaseMapper<User> {
 
    User getPasswordByUsername(String username);
    List<UserTypeCountDTO> countByUserType();
+
+    List<CreateTimeUserCountDTO> countByCreatedAt();
 }
 
 

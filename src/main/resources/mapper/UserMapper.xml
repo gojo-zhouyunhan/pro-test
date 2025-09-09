@@ -27,4 +27,14 @@
         GROUP BY
             user_type;  -- 按用户类型分组
     </select>
+    <select id="countByCreatedAt" resultType="com.example.protest.DTO.CreateTimeUserCountDTO">
+        SELECT
+            DATE(created_at) AS CreatedAt,
+            COUNT(*) AS count
+        FROM
+            user
+        GROUP BY
+            DATE(created_at);
+
+    </select>
 </mapper>
